@@ -8,6 +8,7 @@ public enum WindowType
 
     CreateRoleWindow, // 创建角色窗口
     SelectRoleWindow, // 选择角色窗口
+    RoleCurrentInfoWindow, // 角色当前信息窗口
 }
 
 public enum RoleState
@@ -18,4 +19,13 @@ public enum RoleState
     Jump, // 跳跃状态
     Slider, // 滑行状态
     Attack, // 攻击状态
+    Hit, // 受击状态
+}
+
+public enum RoleType
+{
+    MainRole, // 玩家角色
+    Monster, // 怪物角色
+    NPC, // 非玩家角色
+    OtherRole, // 其他角色
 }

@@ -14,4 +14,24 @@ public static class GameObjectUtils
             go.SetActive(isShow);
         }
     }
+
+    public static void Show(this Transform trans, bool isShow = true)
+    {
+        if (trans != null)
+        {
+            trans.gameObject.SetActive(isShow);
+        }
+    }
+
+    /// <summary>
+    /// 设置GameObject的父节点，并可选设置本地位置和旋转角度
+    /// </summary>
+    public static void SetParent(this GameObject go, Transform parent, Vector3 pos = default, Vector3 angle = default)
+    {
+        if (go == null || parent == null) return;
+        go.transform.SetParent(parent);
+        go.transform.localPosition = pos;
+        go.transform.localEulerAngles = angle;
+        go.transform.localScale = Vector3.one;
+    }
 }

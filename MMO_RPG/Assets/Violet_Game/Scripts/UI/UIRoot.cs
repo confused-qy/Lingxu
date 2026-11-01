@@ -17,6 +17,8 @@ public class UIRoot : MonoBehaviour
 
     [SerializeField, Header("创建角色视图")] private CreateRoleView _createRoleView;
     public CreateRoleCtrl CreateRoleViewCtrl { get; private set; }
+    [SerializeField, Header("主城视图")] private MainView _mainView;
+    public MainCtrl MainViewCtrl { get; private set; }
 
     [SerializeField, Header("点击特效")] private ParticleSystem _clickFX;
     
@@ -61,6 +63,14 @@ public class UIRoot : MonoBehaviour
                 ((RectTransform)_clickFX.transform).anchoredPosition = ScreenToUI(Mouse.current.position.ReadValue());
                 _clickFX.Play(true);
             }
+        }
+    }
+
+    public void InitMainCtrl()
+    {
+        if (_mainView != null && MainViewCtrl == null)
+        {
+            MainViewCtrl = new MainCtrl(_mainView);
         }
     }
 

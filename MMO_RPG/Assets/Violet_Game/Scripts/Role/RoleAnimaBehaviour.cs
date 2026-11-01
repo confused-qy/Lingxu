@@ -1,9 +1,59 @@
 using UnityEngine;
-
+using System;
 public class RoleAnimaBehaviour : MonoBehaviour
 {
     private RoleCtrlBase _roleCtrl;
     [SerializeField] private Transform _effectPos;
+
+    private void DoAttackConfig(AtkConfigEntity entity, string effectTag)
+    {
+        if (entity._effect != null && entity._effect._fx != null)
+        {
+            switch (effectTag)
+            {
+                case "skill03_2":
+                    {
+                        // 落地特效使用世界坐标，不随角色或 EffectPos 移动。
+                        Vector3 position = _roleCtrl.transform.position + _roleCtrl.transform.forward * 6f;
+                        Quaternion rotation = Quaternion.Euler(0f, _roleCtrl.transform.eulerAngles.y, 0f)
+                            * Quaternion.Euler(-90f, 0f, 0f);
+                        Instantiate(entity._effect._fx, position, rotation);
+                        return;
+                    }
+                case "skill04_2":
+                    {
+                        Vector3 position = _roleCtrl.transform.position + _roleCtrl.transform.forward * 10f;
+                        Instantiate(entity._effect._fx, position, entity._effect._fx.transform.rotation);
+                        return;
+                    }
+                default:
+                    break;
+
+            }
+            
+            if (_roleCtrl._targetRole != null)
+            {
+                _roleCtrl._targetRole.ChangeState(RoleState.Hit);
+                _roleCtrl.HitFx(_roleCtrl._targetRole.transform);
+            }
+
+            ParticleSystem fx = Instantiate(entity._effect._fx);
+            if (fx != null)
+            {
+                if (!string.IsNullOrEmpty(entity._effect._parentName))
+                {
+                    Transform parent = _roleCtrl.transform.Find(entity._effect._parentName);
+                    if (parent != null)
+                    {
+                        fx.transform.SetParent(parent);
+                    }
+                }
+                fx.transform.localPosition = entity._effect._pos;
+                fx.transform.localEulerAngles = entity._effect._eulerAngle;
+                fx.transform.localScale = Vector3.one;
+            }
+        }
+    }
 
     private void Awake()
     {
@@ -15,52 +65,16 @@ public class RoleAnimaBehaviour : MonoBehaviour
         _roleCtrl.ChangeState(RoleState.Idle);
     }
 
-    private void PlayEffect(string tag)
+    private void PlayEffect(AnimationEvent animaEvent)
     {
-        switch (tag)
+        RoleAtkConfig config = animaEvent.objectReferenceParameter as RoleAtkConfig;
+
+        int index = animaEvent.intParameter;
+
+        if (config != null)
         {
-            case "atk01":
-                ResourceMgr.Instance.LoadEffectAsync("Attack/Attack01/Effect_Attack01", (GameObject go) =>
-                {
-                    go.transform.SetParent(_effectPos);
-                    go.transform.localPosition = new Vector3(-0.18f, -0.58f, -0.58f);
-                    go.transform.localEulerAngles = new Vector3(40.97f, 83.41f, 216.81f);
-                    go.transform.localScale = Vector3.one;
-
-                });
-                break;
-            case "atk02":
-                ResourceMgr.Instance.LoadEffectAsync("Attack/Attack01/Effect_Attack01", (GameObject go) =>
-                {
-                    go.transform.SetParent(_effectPos);
-                    go.transform.localPosition = new Vector3(0.09f, -0.2f, -0.17f);
-                    go.transform.localEulerAngles = new Vector3(270f, 35.54f, 0);
-                    go.transform.localScale = Vector3.one;
-
-                });
-                break;
-            case "atk03_1":
-                ResourceMgr.Instance.LoadEffectAsync("Attack/Attack01/Effect_Attack01", (GameObject go) =>
-                {
-                    go.transform.SetParent(_effectPos);
-                    go.transform.localPosition = new Vector3(-0.33f, 0.5f, -0.45f);
-                    go.transform.localEulerAngles = new Vector3(51.62f, 262.38f, 99.87f);
-                    go.transform.localScale = Vector3.one;
-
-                });
-                break;
-            case "atk03_2":
-                ResourceMgr.Instance.LoadEffectAsync("Attack/Attack01/Effect_Attack01", (GameObject go) =>
-                {
-                    go.transform.SetParent(_effectPos);
-                    go.transform.localPosition = new Vector3(0.92f, 0.36f, 0.07f);
-                    go.transform.localEulerAngles = new Vector3(298.69f, 254.45f, 98.72f);
-                    go.transform.localScale = Vector3.one;
-
-                });
-                break;
-            default:
-                break;
+            AtkConfigEntity entity = config.atkConfigEntities[index];
+            DoAttackConfig(entity, animaEvent.stringParameter);
         }
     }
 }

@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class WindowBase : MonoBehaviour
 {
+    public virtual void InitWindow()
+    {
+        
+    }
     public virtual void Show(bool isShow = true, object obj = null)
     {
         gameObject.Show(isShow);

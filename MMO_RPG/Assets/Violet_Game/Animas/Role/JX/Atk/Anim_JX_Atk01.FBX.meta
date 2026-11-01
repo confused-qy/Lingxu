@@ -93,7 +93,7 @@ ModelImporter:
       - time: 0.11663071
         functionName: PlayEffect
         data: atk01
-        objectReferenceParameter: {instanceID: 0}
+        objectReferenceParameter: {fileID: 11400000, guid: c3f4f6e52c9994d9ab012662f27a10ed, type: 2}
         floatParameter: 0
         intParameter: 0
         messageOptions: 0

@@ -33,27 +33,48 @@ public class MainRoleCtrl : RoleCtrlBase
 
     private void OnJumping()
     {
-        if (_roleState != RoleState.Idle)
+        if (_roleState == RoleState.Idle || _roleState == RoleState.Run || _roleState == RoleState.FastRun)
         {
-            return; // 如果已经在跳跃状态，则不处理新的跳跃请求
-        }
-        // 起跳动作
-        Observable.Timer(TimeSpan.FromMilliseconds(260)).Subscribe(_ =>
-        {
-            _verticalHeight += 8f; // 增加垂直高度，模拟跳跃
-        });
+            // 起跳动作
+            Observable.Timer(TimeSpan.FromMilliseconds(260)).Subscribe(_ =>
+            {
+                _verticalHeight += 8f; // 增加垂直高度，模拟跳跃
+            });
 
-        ChangeState(RoleState.Jump);
+            ChangeState(RoleState.Jump);
+        }
     }
 
     private void SkillKey(string key)
     {
+        AttackState attackState = _fsm.GetRoleFSMState(RoleState.Attack) as AttackState;
         switch (key)
         {
             case "F":
                 ChangeState(RoleState.Slider);
                 break;
             case "Q":
+                attackState._atkType = 1;
+                ChangeState(RoleState.Attack);
+                break;
+            case "E":
+                attackState._atkType = 2;
+                attackState._atkIndex = 34;
+                ChangeState(RoleState.Attack);
+                break;
+            case "R":
+                attackState._atkType = 2;
+                attackState._atkIndex = 35;
+                ChangeState(RoleState.Attack);
+                break;
+            case "1":
+                attackState._atkType = 2;
+                attackState._atkIndex = 36;
+                ChangeState(RoleState.Attack);
+                break;
+            case "2":
+                attackState._atkType = 2;
+                attackState._atkIndex = 37;
                 ChangeState(RoleState.Attack);
                 break;
         }
@@ -79,14 +100,16 @@ public class MainRoleCtrl : RoleCtrlBase
             Vector3 target = new Vector3(_inputCtrl.Movement.x, 0, _inputCtrl.Movement.y);
             // 计算移动目标位置
             target = target * Time.deltaTime * moveSpeed;
-
-            if (moveSpeed == 10f)
+            if (_roleState != RoleState.Jump && _roleState != RoleState.Slider)
             {
-                _animator.SetFloat("Movement", 2);
-            }
-           else if (moveSpeed == 18f)
-            {
-                _animator.SetFloat("Movement", 3);
+                if (moveSpeed == 10f)
+                {
+                    ChangeState(RoleState.Run);
+                }
+                else if (moveSpeed == 18f)
+                {
+                    ChangeState(RoleState.FastRun);
+                }
             }
             // 从本地空间转换为世界空间
             target = Camera.main.transform.TransformDirection(target);
@@ -98,8 +121,11 @@ public class MainRoleCtrl : RoleCtrlBase
             _characterController.Move(target);
         }
         else
-        {
-            _animator.SetFloat("Movement", 0);
+        {   
+            if (_roleState == RoleState.Run || _roleState == RoleState.FastRun)
+            {
+                ChangeState(RoleState.Idle);
+            }
         }
     }
 

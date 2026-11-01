@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerInputCtrl : MonoBehaviour
 {
+    public static PlayerInputCtrl Instance { get; private set; }
     private PlayerInput _input;
     public Action<bool> ShiftKeyIsPressed; // Shift按键状态变化事件
     public Action Jumping; // 跳跃按键状态变化事件
@@ -16,6 +17,7 @@ public class PlayerInputCtrl : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
         _input = new PlayerInput();
         RegisterInputEvent();
     }
@@ -41,6 +43,11 @@ public class PlayerInputCtrl : MonoBehaviour
 
         Keyboard.current.onTextInput += c =>
         {
+            if (!_input.asset.enabled)
+            {
+                return;
+            }
+            
             string key = c.ToString().ToUpper();
             switch (key)
             {
@@ -48,6 +55,11 @@ public class PlayerInputCtrl : MonoBehaviour
                 case "E":
                 case "R":
                 case "F":
+                case "1":
+                case "2":
+                case "3":
+                case "4":
+                case "5":
                     SkillKeyEvent?.Invoke(key);
                     break;
                 default:
@@ -55,12 +67,12 @@ public class PlayerInputCtrl : MonoBehaviour
             }
         };
     }
-    private void OnEnable()
+    public void OnEnable()
     {
         _input.asset.Enable();
     }
 
-    private void OnDisable()
+    public void OnDisable()
     {
         _input.asset.Disable();
     }
