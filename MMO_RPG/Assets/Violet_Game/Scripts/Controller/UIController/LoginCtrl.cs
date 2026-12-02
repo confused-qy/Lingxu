@@ -9,6 +9,7 @@ public class LoginCtrl : CtrlBase
 {
     private LoginView _loginView;
     private GameServer _selectedGameServer;
+    private int _serverId;
     public LoginCtrl(UIBase view) : base(view)
     {
         _loginView = view as LoginView;
@@ -22,19 +23,28 @@ public class LoginCtrl : CtrlBase
 
     private void OnGameServerBtnClicked(GameServer gameServer)
     {
-        if (gameServer == null)
-        {
-            TipsMgr.Instance.ShowSystemTips("请先选择服务器");
-            return;
-        }
-        _selectedGameServer = gameServer;
+        _serverId = gameServer.ServerId;
+        NetSocketMgr.Instance.ConnectServer(gameServer.IpHost, gameServer.Port, OnConnSucceed, OnConnFailed);
+
+    }
+
+    private void OnConnSucceed()
+    {
+        Debug.Log("Connected to server successfully.");
         LoginGameServerReq req = new LoginGameServerReq()
         {
             AccountId = Global.Instance.LoginInfo.AccountId,
-            GameServerId = gameServer.ServerId
+            GameServerId = _serverId
         };
 
         NetSocketMgr.Client.SendData(NetDefine.CMD_LoginGameServerCode, req.ToByteString());
+
+    }
+
+    private void OnConnFailed()
+    {
+        Debug.Log("Failed to connect to server.");
+        TipsMgr.Instance.ShowSystemTips("连接服务器失败...请重试！");
     }
 
     // 注册命令

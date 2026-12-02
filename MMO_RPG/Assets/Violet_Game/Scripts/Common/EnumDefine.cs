@@ -9,6 +9,11 @@ public enum WindowType
     CreateRoleWindow, // 创建角色窗口
     SelectRoleWindow, // 选择角色窗口
     RoleCurrentInfoWindow, // 角色当前信息窗口
+    SkillInfoWindow, // 技能信息窗口
+    KnapsackWindow, // 背包窗口
+    TalkWindow, // 聊天窗口
+    ShopWindow, // 商店窗口
+    RoleAttributeWindow, // 角色属性窗口
 }
 
 public enum RoleState
@@ -28,4 +33,9 @@ public enum RoleType
     Monster, // 怪物角色
     NPC, // 非玩家角色
     OtherRole, // 其他角色
+}
+
+public enum DragType
+{
+    KnapsackSlot, // 背包slot
 }

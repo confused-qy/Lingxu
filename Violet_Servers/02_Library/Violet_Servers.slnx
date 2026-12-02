@@ -1,7 +1,9 @@
 <Solution>
   <Folder Name="/01_Servers/">
-    <Project Path="../01_Servers/CenterServer/CenterServer.csproj" />
-    <Project Path="../01_Servers/LoginServer/LoginServer.csproj" />
+    <Project Path="../01_Servers/01_CenterServer/CenterServer.csproj" />
+    <Project Path="../01_Servers/02_LoginServer/LoginServer.csproj" />
+    <Project Path="../01_Servers/03_GameServer/GameServer.csproj" />
+    <Project Path="../01_Servers/04_GateServer/GateServer.csproj" />
   </Folder>
   <Folder Name="/02_Library/">
     <Project Path="02_Library/Network/Network.csproj" />

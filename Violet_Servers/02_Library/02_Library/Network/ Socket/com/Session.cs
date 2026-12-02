@@ -34,9 +34,14 @@ public class Session : ServerBase
         }
         if (_client != null)
         {
-            if (_client._clientType == ClientType.LoginServer)
+            if (_client._clientType == ClientType.LoginServer || _client._clientType == ClientType.GateServer)
             {
                 basePackage.UnitySessionId = SessionId;
+            }
+
+            if (_client._clientType == ClientType.GameServer)
+            {
+                basePackage.GateSessionId = SessionId;
             }
         }
         container.OnServerCommand(this, basePackage);

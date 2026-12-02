@@ -10,6 +10,7 @@ public class PlayerInputCtrl : MonoBehaviour
     public Action<bool> ShiftKeyIsPressed; // Shift按键状态变化事件
     public Action Jumping; // 跳跃按键状态变化事件
     public Action<string> SkillKeyEvent; // 技能按键事件
+    public Action<string> MainUIKeyEvent; // 主城UI
     public Vector2 Movement
     {
         get => _input.Player.Movement.ReadValue<Vector2>();
@@ -61,6 +62,11 @@ public class PlayerInputCtrl : MonoBehaviour
                 case "4":
                 case "5":
                     SkillKeyEvent?.Invoke(key);
+                    break;
+                case "L":
+                case "B":
+                case "C":
+                    MainUIKeyEvent?.Invoke(key);
                     break;
                 default:
                     break;

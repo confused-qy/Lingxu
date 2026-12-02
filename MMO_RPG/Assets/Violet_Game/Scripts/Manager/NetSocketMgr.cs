@@ -21,12 +21,21 @@ public class NetSocketMgr : Singleton<NetSocketMgr>
         NetErrorMsgMgr.Instance.Init();
     }
 
-    public void ConnectServer(string host, int port)
+    public void ConnectServer(string host, int port, Action connSucceed = null, Action connFailed = null)
     {
         Disconnect();
 
         _client = new NetClient(host, port, ClientType.Unity);
         _client.OnReceiveMsg += OnReceiveMsgHandle;
+
+        if (connSucceed != null)
+        {
+            _client.OnConnSucceed += connSucceed;
+        }
+        if (connFailed != null)
+        {
+            _client.OnConnFailed += connFailed;
+        }
 
         _client.StartConnect();
     }

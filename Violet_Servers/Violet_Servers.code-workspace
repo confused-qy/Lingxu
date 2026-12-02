@@ -1,10 +1,16 @@
 {
-  "folders": [{ "path": "." }],
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
   "settings": {
     "dotnet.defaultSolution": "02_Library/Violet_Servers.slnx"
   },
   "extensions": {
-    "recommendations": ["ms-dotnettools.csdevkit"]
+    "recommendations": [
+      "ms-dotnettools.csdevkit"
+    ]
   },
   "tasks": {
     "version": "2.0.0",
@@ -13,15 +19,46 @@
         "label": "build CenterServer",
         "type": "process",
         "command": "dotnet",
-        "args": ["build", "${workspaceFolder}/01_Servers/CenterServer/CenterServer.csproj"],
+        "args": [
+          "build",
+          "${workspaceFolder}/01_Servers/01_CenterServer/CenterServer.csproj"
+        ],
         "problemMatcher": "$msCompile",
-        "group": { "kind": "build", "isDefault": true }
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        }
       },
       {
         "label": "build LoginServer",
         "type": "process",
         "command": "dotnet",
-        "args": ["build", "${workspaceFolder}/01_Servers/LoginServer/LoginServer.csproj"],
+        "args": [
+          "build",
+          "${workspaceFolder}/01_Servers/02_LoginServer/LoginServer.csproj"
+        ],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "build GameServer",
+        "type": "process",
+        "command": "dotnet",
+        "args": [
+          "build",
+          "${workspaceFolder}/01_Servers/03_GameServer/GameServer.csproj"
+        ],
+        "problemMatcher": "$msCompile",
+        "group": "build"
+      },
+      {
+        "label": "build GateServer",
+        "type": "process",
+        "command": "dotnet",
+        "args": [
+          "build",
+          "${workspaceFolder}/01_Servers/04_GateServer/GateServer.csproj"
+        ],
         "problemMatcher": "$msCompile",
         "group": "build"
       }
@@ -35,8 +72,8 @@
         "type": "coreclr",
         "request": "launch",
         "preLaunchTask": "build CenterServer",
-        "program": "${workspaceFolder}/01_Servers/CenterServer/bin/Debug/net10.0/CenterServer.dll",
-        "cwd": "${workspaceFolder}/01_Servers/CenterServer",
+        "program": "${workspaceFolder}/01_Servers/01_CenterServer/bin/Debug/net10.0/CenterServer.dll",
+        "cwd": "${workspaceFolder}/01_Servers/01_CenterServer",
         "console": "integratedTerminal",
         "stopAtEntry": false
       },
@@ -45,10 +82,42 @@
         "type": "coreclr",
         "request": "launch",
         "preLaunchTask": "build LoginServer",
-        "program": "${workspaceFolder}/01_Servers/LoginServer/bin/Debug/net10.0/LoginServer.dll",
-        "cwd": "${workspaceFolder}/01_Servers/LoginServer",
+        "program": "${workspaceFolder}/01_Servers/02_LoginServer/bin/Debug/net10.0/LoginServer.dll",
+        "cwd": "${workspaceFolder}/01_Servers/02_LoginServer",
         "console": "integratedTerminal",
         "stopAtEntry": false
+      },
+      {
+        "name": "Violet: GameServer",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "build GameServer",
+        "program": "${workspaceFolder}/01_Servers/03_GameServer/bin/Debug/net10.0/GameServer.dll",
+        "cwd": "${workspaceFolder}/01_Servers/03_GameServer",
+        "console": "integratedTerminal",
+        "stopAtEntry": false
+      },
+      {
+        "name": "Violet: GateServer",
+        "type": "coreclr",
+        "request": "launch",
+        "preLaunchTask": "build GateServer",
+        "program": "${workspaceFolder}/01_Servers/04_GateServer/bin/Debug/net10.0/GateServer.dll",
+        "cwd": "${workspaceFolder}/01_Servers/04_GateServer",
+        "console": "integratedTerminal",
+        "stopAtEntry": false
+      }
+    ],
+    "compounds": [
+      {
+        "name": "Violet: All Servers",
+        "configurations": [
+          "Violet: CenterServer",
+          "Violet: LoginServer",
+          "Violet: GameServer",
+          "Violet: GateServer"
+        ],
+        "stopAll": true
       }
     ]
   }

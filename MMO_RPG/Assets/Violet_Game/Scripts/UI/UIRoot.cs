@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using System;
 
 /**
 * UIRoot.cs
@@ -70,7 +71,28 @@ public class UIRoot : MonoBehaviour
     {
         if (_mainView != null && MainViewCtrl == null)
         {
+            PlayerInputCtrl.Instance.MainUIKeyEvent += MainUIKey;
             MainViewCtrl = new MainCtrl(_mainView);
+        }
+    }
+
+    private void MainUIKey(string key)
+    {
+        switch (key)
+        {
+            case "L":
+                MainViewCtrl.ShowMainWindow(WindowType.SkillInfoWindow);
+                break;
+            case "B":
+                MainViewCtrl.ShowMainWindow(WindowType.KnapsackWindow);
+                CameraMgr.Instance.RoleAttrWindowAngle(_mainView.GetWindow(WindowType.RoleAttributeWindow), _mainView.GetWindow(WindowType.KnapsackWindow));
+                break;
+            case "C":
+                MainViewCtrl.ShowMainWindow(WindowType.RoleAttributeWindow);
+                CameraMgr.Instance.RoleAttrWindowAngle(_mainView.GetWindow(WindowType.RoleAttributeWindow), _mainView.GetWindow(WindowType.KnapsackWindow));
+                break;
+            default:
+                break;
         }
     }
 

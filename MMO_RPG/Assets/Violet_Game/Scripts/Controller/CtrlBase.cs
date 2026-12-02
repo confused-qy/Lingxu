@@ -22,12 +22,21 @@ public class CtrlBase : IDisposable
 
     public virtual void ShowWindow(WindowType windowType, object obj = null)
     {
-        // 显示窗口
         if (!_view.gameObject.activeSelf)
         {
             _view.Show(true);
         }
         _view.ShowWindow(windowType, obj);
+    }
+
+    public virtual void ShowMainWindow(WindowType windowType, object obj = null)
+    {
+        // 显示窗口
+        if (!_view.gameObject.activeSelf)
+        {
+            _view.Show(true);
+        }
+        _view.ShowMainWindow(windowType, obj);
     }
 
 

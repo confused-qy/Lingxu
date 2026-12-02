@@ -9,6 +9,7 @@ option csharp_namespace = "Protocol";
 message BasePackage {
   int32 proto_code = 1; // 协议编号
   int32 unity_session_id = 2; // 会话ID
+  int32 gate_session_id = 3; // 网关会话ID
 
   bytes data = 10; // 请求数据
 }

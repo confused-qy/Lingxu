@@ -234,6 +234,15 @@ namespace HighlightPlus
 
                                 ShowSelectEffect();
                             }
+                            else
+                            {
+                                NpcCtrl npcCtrl = _selectRole as NpcCtrl;
+                                if (npcCtrl != null && _mainRole is MainRoleCtrl mainRole)
+                                {
+                                    npcCtrl.OpenTalk(mainRole);
+                                }
+
+                            }
 
                             ToggleSelection(hitTrans, !toggle);
                         }

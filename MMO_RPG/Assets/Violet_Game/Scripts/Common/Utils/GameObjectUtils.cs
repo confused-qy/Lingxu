@@ -34,4 +34,16 @@ public static class GameObjectUtils
         go.transform.localEulerAngles = angle;
         go.transform.localScale = Vector3.one;
     }
+
+    public static void LookAtTarget(this Transform trans, Transform target)
+    {
+        if (trans == null || target == null) return;
+        Vector3 direction = (target.position - trans.position).normalized;
+        direction.y = 0; // 保持水平旋转
+        if (direction != Vector3.zero)
+        {
+            Quaternion rotation = Quaternion.LookRotation(direction);
+            trans.rotation = rotation;
+        }
+    }
 }

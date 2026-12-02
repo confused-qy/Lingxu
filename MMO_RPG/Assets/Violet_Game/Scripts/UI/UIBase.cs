@@ -90,7 +90,7 @@ public class UIBase : MonoBehaviour
     {
         return windowDic[windowType];
     }
-    
+
     public void ShowWindow(WindowType windowType, object obj = null)
     {
         if (!windowDic.ContainsKey(windowType))
@@ -102,6 +102,27 @@ public class UIBase : MonoBehaviour
         foreach (var item in windowDic)
         {
             item.Value.Show(item.Key == windowType, obj);
+        }
+
+    }
+    
+    public void ShowMainWindow(WindowType windowType, object obj = null)
+    {
+        if (!windowDic.ContainsKey(windowType))
+        {
+            Debug.LogWarning($"Window of type {windowType} does not exist.");
+            return;
+        }
+        if (windowDic.ContainsKey(windowType))
+        {
+            if (windowDic[windowType].gameObject.activeSelf)
+            {
+                windowDic[windowType].Show(false);
+            }
+            else
+            {
+                windowDic[windowType].Show(true, obj);
+            }
         }
 
     }

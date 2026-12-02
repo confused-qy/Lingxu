@@ -18,6 +18,11 @@ public class WindowBase : MonoBehaviour
 
     public virtual void RefreshUI(object obj)
     {
-        
+
+    }
+    
+    public virtual void CloseWindow()
+    {
+        gameObject.Show(false);
     }
 }

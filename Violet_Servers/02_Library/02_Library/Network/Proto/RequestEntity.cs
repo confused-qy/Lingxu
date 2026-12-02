@@ -24,20 +24,21 @@ namespace Protocol {
     static RequestEntityReflection() {
       byte[] descriptorData = global::System.Convert.FromBase64String(
           string.Concat(
-            "ChNSZXF1ZXN0RW50aXR5LnByb3RvIkkKC0Jhc2VQYWNrYWdlEhIKCnByb3Rv",
-            "X2NvZGUYASABKAUSGAoQdW5pdHlfc2Vzc2lvbl9pZBgCIAEoBRIMCgRkYXRh",
-            "GAogASgMIkMKCVJlZ2lzdFJlcRIRCgl1c2VyX25hbWUYASABKAkSEQoJcGhv",
-            "bmVfbnVtGAIgASgJEhAKCHBhc3N3b3JkGAMgASgJIi8KCExvZ2luUmVxEhEK",
-            "CXVzZXJfbmFtZRgBIAEoCRIQCghwYXNzd29yZBgCIAEoCSImChFHYXRlU2Vy",
-            "dmVyTGlzdFJlcRIRCglzZXJ2ZXJfaWQYASABKAUiQAoSTG9naW5HYW1lU2Vy",
-            "dmVyUmVxEhIKCmFjY291bnRfaWQYASABKAUSFgoOZ2FtZV9zZXJ2ZXJfaWQY",
-            "AiABKAUiXQoNQ3JlYXRlUm9sZVJlcRISCgphY2NvdW50X2lkGAEgASgFEhYK",
-            "DmdhbWVfc2VydmVyX2lkGAIgASgFEhAKCG5pY2tuYW1lGAMgASgJEg4KBmpv",
-            "Yl9pZBgEIAEoBUILqgIIUHJvdG9jb2xiBnByb3RvMw=="));
+            "ChNSZXF1ZXN0RW50aXR5LnByb3RvImIKC0Jhc2VQYWNrYWdlEhIKCnByb3Rv",
+            "X2NvZGUYASABKAUSGAoQdW5pdHlfc2Vzc2lvbl9pZBgCIAEoBRIXCg9nYXRl",
+            "X3Nlc3Npb25faWQYAyABKAUSDAoEZGF0YRgKIAEoDCJDCglSZWdpc3RSZXES",
+            "EQoJdXNlcl9uYW1lGAEgASgJEhEKCXBob25lX251bRgCIAEoCRIQCghwYXNz",
+            "d29yZBgDIAEoCSIvCghMb2dpblJlcRIRCgl1c2VyX25hbWUYASABKAkSEAoI",
+            "cGFzc3dvcmQYAiABKAkiJgoRR2F0ZVNlcnZlckxpc3RSZXESEQoJc2VydmVy",
+            "X2lkGAEgASgFIkAKEkxvZ2luR2FtZVNlcnZlclJlcRISCgphY2NvdW50X2lk",
+            "GAEgASgFEhYKDmdhbWVfc2VydmVyX2lkGAIgASgFIl0KDUNyZWF0ZVJvbGVS",
+            "ZXESEgoKYWNjb3VudF9pZBgBIAEoBRIWCg5nYW1lX3NlcnZlcl9pZBgCIAEo",
+            "BRIQCghuaWNrbmFtZRgDIAEoCRIOCgZqb2JfaWQYBCABKAVCC6oCCFByb3Rv",
+            "Y29sYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::Protocol.BasePackage), global::Protocol.BasePackage.Parser, new[]{ "ProtoCode", "UnitySessionId", "Data" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::Protocol.BasePackage), global::Protocol.BasePackage.Parser, new[]{ "ProtoCode", "UnitySessionId", "GateSessionId", "Data" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Protocol.RegistReq), global::Protocol.RegistReq.Parser, new[]{ "UserName", "PhoneNum", "Password" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Protocol.LoginReq), global::Protocol.LoginReq.Parser, new[]{ "UserName", "Password" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::Protocol.GateServerListReq), global::Protocol.GateServerListReq.Parser, new[]{ "ServerId" }, null, null, null, null),
@@ -90,6 +91,7 @@ namespace Protocol {
     public BasePackage(BasePackage other) : this() {
       protoCode_ = other.protoCode_;
       unitySessionId_ = other.unitySessionId_;
+      gateSessionId_ = other.gateSessionId_;
       data_ = other.data_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
@@ -130,6 +132,21 @@ namespace Protocol {
       }
     }
 
+    /// <summary>Field number for the "gate_session_id" field.</summary>
+    public const int GateSessionIdFieldNumber = 3;
+    private int gateSessionId_;
+    /// <summary>
+    /// 网关会话ID
+    /// </summary>
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int GateSessionId {
+      get { return gateSessionId_; }
+      set {
+        gateSessionId_ = value;
+      }
+    }
+
     /// <summary>Field number for the "data" field.</summary>
     public const int DataFieldNumber = 10;
     private pb::ByteString data_ = pb::ByteString.Empty;
@@ -162,6 +179,7 @@ namespace Protocol {
       }
       if (ProtoCode != other.ProtoCode) return false;
       if (UnitySessionId != other.UnitySessionId) return false;
+      if (GateSessionId != other.GateSessionId) return false;
       if (Data != other.Data) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -172,6 +190,7 @@ namespace Protocol {
       int hash = 1;
       if (ProtoCode != 0) hash ^= ProtoCode.GetHashCode();
       if (UnitySessionId != 0) hash ^= UnitySessionId.GetHashCode();
+      if (GateSessionId != 0) hash ^= GateSessionId.GetHashCode();
       if (Data.Length != 0) hash ^= Data.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -199,6 +218,10 @@ namespace Protocol {
         output.WriteRawTag(16);
         output.WriteInt32(UnitySessionId);
       }
+      if (GateSessionId != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(GateSessionId);
+      }
       if (Data.Length != 0) {
         output.WriteRawTag(82);
         output.WriteBytes(Data);
@@ -221,6 +244,10 @@ namespace Protocol {
         output.WriteRawTag(16);
         output.WriteInt32(UnitySessionId);
       }
+      if (GateSessionId != 0) {
+        output.WriteRawTag(24);
+        output.WriteInt32(GateSessionId);
+      }
       if (Data.Length != 0) {
         output.WriteRawTag(82);
         output.WriteBytes(Data);
@@ -240,6 +267,9 @@ namespace Protocol {
       }
       if (UnitySessionId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeInt32Size(UnitySessionId);
+      }
+      if (GateSessionId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeInt32Size(GateSessionId);
       }
       if (Data.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeBytesSize(Data);
@@ -261,6 +291,9 @@ namespace Protocol {
       }
       if (other.UnitySessionId != 0) {
         UnitySessionId = other.UnitySessionId;
+      }
+      if (other.GateSessionId != 0) {
+        GateSessionId = other.GateSessionId;
       }
       if (other.Data.Length != 0) {
         Data = other.Data;
@@ -292,6 +325,10 @@ namespace Protocol {
             UnitySessionId = input.ReadInt32();
             break;
           }
+          case 24: {
+            GateSessionId = input.ReadInt32();
+            break;
+          }
           case 82: {
             Data = input.ReadBytes();
             break;
@@ -321,6 +358,10 @@ namespace Protocol {
           }
           case 16: {
             UnitySessionId = input.ReadInt32();
+            break;
+          }
+          case 24: {
+            GateSessionId = input.ReadInt32();
             break;
           }
           case 82: {

@@ -13,6 +13,8 @@ public class NetClient : ServerBase
     private int _port;
     Timer _reconnectTimer;
     public bool _isNeedReconnect = true;
+    public Action OnConnSucceed;
+    public Action OnConnFailed;
 
     public NetClient(string ip, int port, ClientType clientType)
     {
@@ -60,6 +62,7 @@ public class NetClient : ServerBase
                 _connState = ConnState.Connected;
                 _reconnectTimer?.Dispose();
                 _reconnectTimer = null;
+                OnConnSucceed?.Invoke();
                 BeginReceive();
             }
             catch (Exception ex)
@@ -101,6 +104,7 @@ public class NetClient : ServerBase
     // 先清理旧连接，再安排重连；连接状态与Socket由同一把锁保护。
     public override void Disconnect()
     {
+        OnConnFailed?.Invoke();
         lock (_connectionLock)
         {
             base.Disconnect();

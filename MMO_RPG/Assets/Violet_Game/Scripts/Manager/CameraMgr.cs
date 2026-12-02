@@ -3,11 +3,13 @@ using Unity.Cinemachine;
 using UnityEngine.InputSystem;
 using DG.Tweening;
 
+[RequireComponent(typeof(CinemachineCamera))]
 [RequireComponent(typeof(CinemachineOrbitalFollow))]
 [RequireComponent(typeof(CinemachineInputAxisController))]
 [DefaultExecutionOrder(-100)] // 在 Cinemachine 读取输入前更新右键状态。
 public class CameraMgr : MonoBehaviour
 {
+    public static CameraMgr Instance;
     [Header("鼠标旋转灵敏度")]
     [SerializeField, Range(0f, 10f), Tooltip("左右旋转幅度，1 为原来的速度，0 为关闭水平旋转。")]
     private float _horizontalSensitivity = 1f;
@@ -16,11 +18,15 @@ public class CameraMgr : MonoBehaviour
     private float _verticalSensitivity = 1f;
 
     private CinemachineOrbitalFollow _orbitalFollow;
+    private CinemachineCamera _cinemachine;
     private CinemachineInputAxisController _inputAxisController;
     private Mouse _mouse;
+    private RoleCtrlBase _mainRole;
 
     private void Awake()
     {
+        Instance = this;
+        _cinemachine = GetComponent<CinemachineCamera>();
         _orbitalFollow = GetComponent<CinemachineOrbitalFollow>();
         _inputAxisController = GetComponent<CinemachineInputAxisController>();
         _mouse = Mouse.current;
@@ -28,12 +34,21 @@ public class CameraMgr : MonoBehaviour
         SetOrbites(12f); // 设置初始轨道偏移量为5
     }
 
+    public void InitCamera(RoleCtrlBase mainRole)
+    {
+        _mainRole = mainRole;
+        SetOrbites(12f); // 设置初始轨道偏移量为5
+    }
+
     private void Update()
     {
-        _mouse = Mouse.current;
-        SetRotationInput(Application.isFocused && _mouse != null && _mouse.rightButton.isPressed);
+        if (_roleAttrPreview && _mainRole._roleState != _previewRoleState)
+            RestoreRoleAttrView(false);
 
-        if (_mouse == null)
+        _mouse = Mouse.current;
+        SetRotationInput(!_roleAttrOpen && Application.isFocused && _mouse != null && _mouse.rightButton.isPressed);
+
+        if (_mouse == null || _roleAttrOpen)
             return;
 
         // 鼠标滚轮缩放
@@ -110,5 +125,69 @@ public class CameraMgr : MonoBehaviour
 
         // 下轨道：原来的 m_Orbits[2]
         DOTween.To(() => _orbitalFollow.Orbits.Bottom.Radius, x => _orbitalFollow.Orbits.Bottom.Radius = x, offset * 0.15f, _delayTimer);
+    }
+
+    private float _orbitesOffset;
+    private float _roleRotateY;
+    private float _cinemYAxis;
+    private Vector3 _lookAtPos;
+    private Vector2 _screenPosition;
+    private RectTransform _roleAttrWindowRectTrans;
+    private bool _roleAttrOpen;
+    private bool _roleAttrPreview;
+    private RoleState _previewRoleState;
+    public void RoleAttrWindowAngle(WindowBase roleAttrWindow, WindowBase knapsackWindow = null)
+    {
+        _roleAttrWindowRectTrans = (RectTransform)roleAttrWindow.transform;
+        bool isOpen = roleAttrWindow.gameObject.activeSelf;
+        bool bothOpen = isOpen && knapsackWindow != null && knapsackWindow.gameObject.activeSelf;
+        var composer = GetComponent<CinemachineRotationComposer>();
+        if (isOpen && !_roleAttrOpen)
+        {
+            _roleAttrPreview = true;
+            _previewRoleState = _mainRole._roleState;
+            _orbitesOffset = _orbitalFollow.Orbits.Top.Height;
+            _roleRotateY = _mainRole.transform.eulerAngles.y;
+            _cinemYAxis = _orbitalFollow.VerticalAxis.Value;
+            _lookAtPos = _cinemachine.LookAt.localPosition;
+            _screenPosition = composer.Composition.ScreenPosition;
+            Vector3 direction = Camera.main.transform.position - _mainRole.transform.position;
+            float facingY = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
+            ToogleAngle(8f, facingY, 0.2f, new Vector3(0, 0.85f, 0), bothOpen ? 460f : 800f);
+        }
+        else if (!isOpen && _roleAttrPreview)
+        {
+            RestoreRoleAttrView();
+        }
+        _roleAttrOpen = isOpen;
+        if (!isOpen || !_roleAttrPreview) return;
+
+        composer.Composition.ScreenPosition = new Vector2(bothOpen ? 0 : 0.25f, _screenPosition.y);
+        _roleAttrWindowRectTrans.DOKill();
+        _roleAttrWindowRectTrans.DOAnchorPos(new Vector2(bothOpen ? 460f : 800f, 0), _delayTimer);
+        if (bothOpen)
+        {
+            var bagRect = (RectTransform)knapsackWindow.transform;
+            bagRect.DOKill();
+            bagRect.DOAnchorPos(new Vector2(-460f, 0), _delayTimer);
+        }
+    }
+
+    private void RestoreRoleAttrView(bool restoreRoleRotation = true)
+    {
+        _roleAttrPreview = false;
+        GetComponent<CinemachineRotationComposer>().Composition.ScreenPosition = _screenPosition;
+        _roleAttrWindowRectTrans.DOKill();
+        ToogleAngle(_orbitesOffset, restoreRoleRotation ? _roleRotateY : _mainRole.transform.eulerAngles.y,
+            _cinemYAxis, _lookAtPos, 460f);
+    }
+
+    private void ToogleAngle(float cinemOffset, float roleRotateY, float YAxis, Vector3 lookAtPos, float roleAttrWindowOffset)
+    {
+        SetOrbites(cinemOffset);
+        _mainRole.transform.eulerAngles = new Vector3(0, roleRotateY, 0);
+        _orbitalFollow.VerticalAxis.Value = YAxis;
+        _cinemachine.LookAt.localPosition = lookAtPos;
+        _roleAttrWindowRectTrans.DOAnchorPos(new Vector2(roleAttrWindowOffset, 0), _delayTimer);
     }
 }

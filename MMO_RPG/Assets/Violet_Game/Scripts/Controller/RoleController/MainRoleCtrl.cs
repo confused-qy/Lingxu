@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UniRx;
+using UnityEngine.InputSystem;
 
 public class MainRoleCtrl : RoleCtrlBase
 {
@@ -11,6 +12,7 @@ public class MainRoleCtrl : RoleCtrlBase
 
     protected override void OnAwake()
     {
+        CameraMgr.Instance.InitCamera(this);
         _inputCtrl = GetComponent<PlayerInputCtrl>();
         _ghostEffect = GetComponent<GhostEffect>();
         _inputCtrl.ShiftKeyIsPressed += OnShiftKeyChanged;
