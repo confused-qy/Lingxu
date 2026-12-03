@@ -19,6 +19,8 @@ public class NetDefine
     public const ushort CMD_LoginGameServerCode = 11040; // 登录游戏服务器码
 
     public const ushort CMD_CreateRoleCode = 11050; // 创建角色码
+
+    public const ushort CMD_StartGameCode = 11060; // 进入游戏码
 }
 
 public enum ConnState

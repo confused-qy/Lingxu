@@ -228,4 +228,55 @@ public class LoginModel
         }
         return ret;
     }
+
+    internal StartGameRet StartGame(StartGameReq startGameReq)
+    {
+        StartGameRet ret = new StartGameRet();
+
+        RoleTable role = _db.Queryable<RoleTable>()
+           .Where(r => r.Id == startGameReq.RoleId)
+           .First();
+        
+        if (role != null)
+        {
+            RoleBaseInfo baseInfo = new RoleBaseInfo()
+            {
+                RoleId = role.Id,
+                Nickname = role.Nickname,
+                Level = role.Level,
+                MaxHp = role.MaxHP,
+                CurrHp = role.CurrHP,
+                MaxMp = role.MaxMP,
+                CurrMp = role.CurrMP,
+                Atk = role.Atk,
+                Def = role.Def,
+                Crit = role.Crit,
+                Dodge = role.Dodge,
+                Hit = role.Hit,
+                Penet = role.Penet,
+                Pos = role.Pos,
+                MapId = role.MapId
+            };
+
+            MainRoleInfo mainRoleInfo = new MainRoleInfo()
+            {
+                BaseInfo = baseInfo,
+                AccountId = role.AccountId,
+                JobId = role.JobID,
+                Exp = role.Exp,
+                Money = role.Money,
+                SkillUpPoint = role.SkillUpPoint,
+                CameraOffset = role.CameraOffset,
+                ServerId = role.ServerId
+            };
+
+            ret.MainRoleInfo = mainRoleInfo;
+        }
+        else
+        {
+            ret.CmdCode = CmdCode.RoleNotExist; // 角色不存在
+        }
+
+        return ret;
+    }
 }

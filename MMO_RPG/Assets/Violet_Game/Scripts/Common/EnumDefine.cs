@@ -39,3 +39,10 @@ public enum DragType
 {
     KnapsackSlot, // 背包slot
 }
+
+public enum SceneType
+{
+    Scene_CreateRole, // 创建角色场景
+    Scene_MainCity, // 主城场景
+    Scene_Login, // 登录场景
+}

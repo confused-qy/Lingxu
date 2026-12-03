@@ -15,6 +15,7 @@ public class RoleCtrlBase : MonoBehaviour
     public RoleCtrlBase _targetRole;
     public RoleType _roleType; // 角色类型枚举，表示角色的类型
     protected HighlightManager highlightManager;
+    public Transform _lookAt;
 
     private void Awake()
     {
@@ -138,5 +139,10 @@ public class RoleCtrlBase : MonoBehaviour
     protected virtual void OnUpdate()
     {
 
+    }
+
+    internal void InitCtrl(RoleType mainRole, RoleBaseInfo baseInfo)
+    {
+        // todo
     }
 }

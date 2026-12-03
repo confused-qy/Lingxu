@@ -1,6 +1,7 @@
 using UnityEngine;
 using Google.Protobuf;
 using Protocol;
+using System;
 
 public class CreateRoleCtrl : CtrlBase
 {
@@ -16,9 +17,48 @@ public class CreateRoleCtrl : CtrlBase
     {
         // 注册命令逻辑
         SocketDispatcher.Instance.AddEventHandler(NetDefine.CMD_CreateRoleCode, OnCreateRoleHandle);
+        SocketDispatcher.Instance.AddEventHandler(NetDefine.CMD_StartGameCode, OnStartGameHandle);
+        
         _createRoleView.RegistCreateRoleBtnClickAction(OnCreateRoleBtnClicked);
         _createRoleView.RegistStartGameBtnClickAction(OnStartGameBtnClicked);
     }
+
+    private void OnStartGameHandle(ByteString data)
+    {
+        // 处理开始游戏的返回逻辑
+        StartGameRet ret = StartGameRet.Parser.ParseFrom(data);
+        if (ret != null)
+        {
+            Debug.Log("开始游戏成功:" + ret.ToString());
+        }
+
+        // 1.缓存主角信息
+        Global.Instance.MRInfo = ret.MainRoleInfo;
+
+        // 2.加载主城场景
+        SceneMgr.Instance.LoadScene(SceneType.Scene_MainCity, () =>
+        {
+            // 场景加载完成后的回调逻辑
+            Debug.Log("主城场景加载完成");
+
+            // 3.隐藏创建角色和选择角色的UI
+            UIRoot.Instance.CreateRoleViewCtrl.ShowView(false);
+
+            // 4.初始化主城UI
+            UIRoot.Instance.InitMainCtrl();
+        });
+    }
+
+    private void OnStartGameBtnClicked(int obj)
+    {
+        // 处理开始游戏按钮点击逻辑
+        StartGameReq req = new StartGameReq()
+        {
+            RoleId = obj,
+        };
+        NetSocketMgr.Client.SendData(NetDefine.CMD_StartGameCode, req.ToByteString());
+    }
+
     private void OnCreateRoleHandle(ByteString data)
     {
         // 处理创建角色的返回逻辑

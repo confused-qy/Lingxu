@@ -22,8 +22,8 @@ public class CreateRoleView : UIBase
         _createRoleWindow.CreateRoleBtnClickAction = action;
     }
 
-    public void RegistStartGameBtnClickAction(Action action)
+    public void RegistStartGameBtnClickAction(Action<int> action)
     {
-        _selectRoleWindow.StartGameBtnClickAction = action;
+        _selectRoleWindow.StartGameBtnClicked = action;
     }
 }

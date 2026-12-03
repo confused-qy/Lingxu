@@ -21,6 +21,8 @@ public class UIRoot : MonoBehaviour
     [SerializeField, Header("主城视图")] private MainView _mainView;
     public MainCtrl MainViewCtrl { get; private set; }
 
+    [SerializeField, Header("加载视图")] private LoadingView _loadingView;
+
     [SerializeField, Header("点击特效")] private ParticleSystem _clickFX;
     
     
@@ -37,6 +39,7 @@ public class UIRoot : MonoBehaviour
     {
         // 点击特效的位置是相对于父 UI 节点计算的，避免屏幕坐标与世界坐标混用
         _canvasRectTransform = _clickFX.transform.parent as RectTransform;
+        SceneMgr.Instance.Init(_loadingView);
     }
 
     private void InitCtrl()
@@ -71,14 +74,16 @@ public class UIRoot : MonoBehaviour
     {
         if (_mainView != null && MainViewCtrl == null)
         {
-            PlayerInputCtrl.Instance.MainUIKeyEvent += MainUIKey;
             MainViewCtrl = new MainCtrl(_mainView);
+            _mainView.Show();
         }
     }
 
-    private void MainUIKey(string key)
+    public void RegistMainUIKeyEvent()
     {
-        switch (key)
+        PlayerInputCtrl.Instance.MainUIKeyEvent += (string key) =>
+        {
+            switch (key)
         {
             case "L":
                 MainViewCtrl.ShowMainWindow(WindowType.SkillInfoWindow);
@@ -94,6 +99,7 @@ public class UIRoot : MonoBehaviour
             default:
                 break;
         }
+        };
     }
 
     // 把屏幕坐标转换为UI坐标

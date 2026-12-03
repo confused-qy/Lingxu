@@ -15,6 +15,7 @@ public class MainRoleCtrl : RoleCtrlBase
         CameraMgr.Instance.InitCamera(this);
         _inputCtrl = GetComponent<PlayerInputCtrl>();
         _ghostEffect = GetComponent<GhostEffect>();
+        UIRoot.Instance.RegistMainUIKeyEvent();
         _inputCtrl.ShiftKeyIsPressed += OnShiftKeyChanged;
         _inputCtrl.Jumping += OnJumping;
         _inputCtrl.SkillKeyEvent += SkillKey;

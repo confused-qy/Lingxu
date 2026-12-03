@@ -15,11 +15,16 @@ public class SelectRoleWindow : WindowBase
     [SerializeField, Header("角色昵称")] private TMP_Text _texNickname;
     [SerializeField, Header("角色职业等级")] private TMP_Text _texJobLevel;
 
+    public Action<int> StartGameBtnClicked;
+
+    private int _roleId;
+
     public override void RefreshUI(object data)
     {
         CreateRoleRet ret = data as CreateRoleRet;
         if (ret != null)
         {
+            _roleId = ret.RoleId;
             _imgHead.sprite = Global.Instance.YooPackage.LoadAssetSync<Sprite>("Assets/Violet_Game/UISprites/Icon/icon_head.png").AssetObject as Sprite;
             _texNickname.SetText(ret.Nickname);
             string jobStr = "";
@@ -32,10 +37,8 @@ public class SelectRoleWindow : WindowBase
         }
     }
 
-    public Action StartGameBtnClickAction;
-
     public void OnStartGameBtnClicked()
     {
-        StartGameBtnClickAction?.Invoke();
+        StartGameBtnClicked?.Invoke(_roleId);
     }
 }

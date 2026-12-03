@@ -15,9 +15,31 @@ internal class Gate_LoginCtrl : IContainer
                 // 处理创建角色响应
                 OnCreateRoleResultHandle(session, basePackage);
                 break;
+            case NetDefine.CMD_StartGameCode:
+                // 处理进入游戏响应
+                OnStartGameResultHandle(session, basePackage);
+                break;
             default:
                 // 处理其他响应
                 break;
+        }
+    }
+
+    private void OnStartGameResultHandle(Session session, BasePackage basePackage)
+    {
+        // 处理进入游戏响应的具体逻辑
+        StartGameRet startGameRet = StartGameRet.Parser.ParseFrom(basePackage.Data);
+        LogMsg.Info($"Received start game result: " + startGameRet.ToString());
+        if (startGameRet.CmdCode != CmdCode.Succeed)
+        {
+            session.SendError(basePackage, startGameRet.CmdCode);
+            return;
+        }
+
+        // 把数据发送给unity端
+        if (session != null)
+        {
+            session.SendData(basePackage);
         }
     }
 
@@ -73,11 +95,24 @@ internal class Gate_LoginCtrl : IContainer
                 // 处理创建角色命令
                 OnCreateRoleHandle(serverBase, basePackage);
                 break;
+            case NetDefine.CMD_StartGameCode:
+                // 处理进入游戏命令
+                OnStartGameHandle(serverBase, basePackage);
+                break;
             default:
                 // 处理其他命令
                 break;
         }
 
+    }
+
+    private void OnStartGameHandle(ServerBase serverBase, BasePackage basePackage)
+    {
+        // 处理进入游戏命令的具体逻辑
+        StartGameReq startGameReq = StartGameReq.Parser.ParseFrom(basePackage.Data);
+        serverBase._client.SendData(basePackage); // 作为客户端，向游戏逻辑服务器发送进入游戏请求
+
+        LogMsg.Info($"Received start game request: role_id={startGameReq.RoleId}");
     }
 
     private void OnCreateRoleHandle(ServerBase serverBase, BasePackage basePackage)

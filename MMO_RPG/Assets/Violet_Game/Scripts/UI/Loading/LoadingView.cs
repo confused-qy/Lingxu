@@ -10,10 +10,15 @@ public class LoadingView : UIBase
     [SerializeField, Tooltip("显示热更新进度的图片组件")] private Image _imgProgress;
 
     private float _slideWidth;
-    
+
     public void Start()
     {
         _slideWidth = _slider.GetComponent<RectTransform>().rect.width;
+    }
+    
+    private void OnEnable()
+    {
+        RefreshUI(0, "");
     }
 
     public void RefreshUI(float prgs, string prgsTex)

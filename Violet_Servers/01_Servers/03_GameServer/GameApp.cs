@@ -17,6 +17,9 @@ class GameApp
         server.RegistCommand(NetDefine.CMD_CreateRoleCode, loginCtrl);
         client.RegistCommand(NetDefine.CMD_CreateRoleCode, loginCtrl);
 
+        server.RegistCommand(NetDefine.CMD_StartGameCode, loginCtrl);
+        client.RegistCommand(NetDefine.CMD_StartGameCode, loginCtrl);
+
         while (true)
         {
             Thread.Sleep(1); // 防止 CPU 占用过高

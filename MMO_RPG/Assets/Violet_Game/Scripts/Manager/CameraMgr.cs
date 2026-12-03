@@ -37,6 +37,9 @@ public class CameraMgr : MonoBehaviour
     public void InitCamera(RoleCtrlBase mainRole)
     {
         _mainRole = mainRole;
+        // 摄像机跟随和朝向
+        _cinemachine.Follow = _mainRole.transform;
+        _cinemachine.LookAt = _mainRole._lookAt;
         SetOrbites(12f); // 设置初始轨道偏移量为5
     }
 

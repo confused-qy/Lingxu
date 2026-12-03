@@ -41,6 +41,10 @@ public class Center_LoginCtrl : IContainer
                 // 处理创建角色命令
                 OnCreateRoleHandle(serverBase, basePackage);
                 break;
+            case NetDefine.CMD_StartGameCode:
+                // 处理进入游戏命令
+                OnStartGameHandle(serverBase, basePackage);
+                break;
             default:
                 // 处理其他命令
                 break;
@@ -50,6 +54,15 @@ public class Center_LoginCtrl : IContainer
     public void OnInit()
     {
         // 初始化与登录服务器的连接
+    }
+
+    private void OnStartGameHandle(ServerBase serverBase, BasePackage basePackage)
+    {
+        StartGameReq startGameReq = StartGameReq.Parser.ParseFrom(basePackage.Data);
+        LogMsg.Info($"Received start game request: " + startGameReq.ToString());
+        StartGameRet startGameRet = _loginModel.StartGame(startGameReq);
+        LogMsg.Info($"Start game result: " + startGameRet.ToString());
+        serverBase.SendData(basePackage, basePackage.ProtoCode, startGameRet.ToByteString());
     }
     
     private void OnRegistHandle(ServerBase serverBase, BasePackage basePackage)

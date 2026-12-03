@@ -5,6 +5,7 @@
     }
   ],
   "settings": {
+    "dotnet.projects.enableFileBasedPrograms": false,
     "dotnet.defaultSolution": "02_Library/Violet_Servers.slnx"
   },
   "extensions": {

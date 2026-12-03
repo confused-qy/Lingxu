@@ -13,6 +13,7 @@ enum CmdCode {
     PhoneNumIllegal = 9; // 手机号不合法
     PasswordIllegal = 10; // 密码不合法
     UserOftenLogin = 11; // 用户频繁登录
+    RoleNotExist = 12; // 角色不存在
 }
 
 message ErrMsg{
@@ -55,4 +56,40 @@ message CreateRoleRet {
     string nickname = 3; // 角色昵称
     int32 job_id = 4; // 角色职业ID
     int32 level = 5; // 角色等级
+}
+
+message StartGameRet {
+    CmdCode cmd_code = 1; // 表示进入游戏结果的状态码
+    // 角色属性和类型
+    MainRoleInfo main_role_info = 2; // 主角信息
+}
+
+// 角色基础信息
+message RoleBaseInfo {
+    int32 role_id = 1; // 角色ID
+    string nickname = 2; // 角色昵称
+    int32 level = 3; // 角色等级
+    int32 max_hp = 4; // 最大生命值
+    int32 curr_hp = 5; // 当前生命值
+    int32 max_mp = 6; // 最大魔法值
+    int32 curr_mp = 7; // 当前魔法值
+    int32 atk = 8; // 攻击力
+    int32 def = 9; // 防御力
+    int32 crit = 10; // 暴击率
+    int32 dodge = 11; // 闪避率
+    int32 hit = 12; // 命中率
+    int32 penet = 13; // 穿透率
+    string pos = 14; // 角色位置
+    int32 map_id = 15; // 所在地图ID
+}
+
+message MainRoleInfo {
+    RoleBaseInfo base_info = 1; // 角色基础信息
+    int32 account_id = 2; // 账号ID
+    int32 money = 3; // 金币数量
+    int32 job_id = 4; // 职业ID
+    int32 exp = 5; // 经验值
+    int32 skill_up_point = 6; // 技能点数
+    string camera_offset = 7; // 摄像机偏移量
+    int32 server_id = 8; // 所在服务器ID
 }

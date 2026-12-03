@@ -42,3 +42,8 @@ message CreateRoleReq {
   string nickname = 3; // 昵称
   int32 job_id = 4; // 职业ID
 }
+
+// 进入游戏请求
+message StartGameReq {
+  int32 role_id = 1; // 角色ID
+}

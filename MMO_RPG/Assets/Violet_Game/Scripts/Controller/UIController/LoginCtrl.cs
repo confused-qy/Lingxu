@@ -177,12 +177,8 @@ public class LoginCtrl : CtrlBase
         LoginGameServerRet ret = LoginGameServerRet.Parser.ParseFrom(data);
         if (ret != null && ret.CmdCode == CmdCode.Succeed)
         {
-            Debug.Log("Login game server succeeded." + ret.ToString());
-            // 后续创建角色使用本次登录的服务器，而不是账号上次登录的服务器。
-            Global.Instance.LoginInfo.GameServer = _selectedGameServer;
-
-            Global.Instance.YooPackage.LoadSceneAsync("Assets/Violet_Game/Scenes/Scene_CreateRole")
-            .Completed += handle =>
+            Debug.Log("Login to game server succeeded." + ret.ToString());
+            SceneMgr.Instance.LoadScene(SceneType.Scene_CreateRole, () =>
             {
                 UIRoot.Instance.LoginViewCtrl.ShowView(false);
 
@@ -196,7 +192,7 @@ public class LoginCtrl : CtrlBase
                     // 2. 如果还未创建角色，跳转创建角色的UI
                     UIRoot.Instance.CreateRoleViewCtrl.ShowWindow(WindowType.CreateRoleWindow);
                 }
-            };
+            });
         }
     }
 

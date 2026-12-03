@@ -15,6 +15,7 @@ class CenterApp
         server.RegistCommand(NetDefine.CMD_GetServerListCode, centerLoginCtrl);
         server.RegistCommand(NetDefine.CMD_LoginGameServerCode, centerLoginCtrl);
         server.RegistCommand(NetDefine.CMD_CreateRoleCode, centerLoginCtrl);
+        server.RegistCommand(NetDefine.CMD_StartGameCode, centerLoginCtrl);
 
         while (true)
         {
