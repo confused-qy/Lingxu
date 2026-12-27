@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using YooAsset;
+using Google.Protobuf.Collections;
 
 public class SkillInfoWindow : WindowBase
 {
@@ -11,10 +12,32 @@ public class SkillInfoWindow : WindowBase
 
     private void Start()
     {
-        Global.Instance.YooPackage.LoadAssetAsync($"{ConstDefine.PrefabsPath}UIPrefabs/SkillItemWidget")
+    }
+
+    public override void RefreshUI(object obj)
+    {
+        MainRoleInfo mrInfo = Global.Instance.MRInfo;
+        if (mrInfo != null)
+        {
+            string jobStr = "";
+            if (mrInfo.JobId == 1)
+            {
+                jobStr = "剑修";
+            }
+            _texJob.SetText(jobStr);
+            _texPoint.SetText($"{mrInfo.SkillUpPoint}");
+        }
+
+        RepeatedField<RoleSkillInfo> skillInfoList = obj as RepeatedField<RoleSkillInfo>;
+        if (skillInfoList != null)
+        {
+            Debug.Log($"Received skill info list with {skillInfoList.Count} items.");
+            // 这里可以根据skillInfoList来刷新技能信息UI
+
+            Global.Instance.YooPackage.LoadAssetAsync($"{ConstDefine.PrefabsPath}UIPrefabs/SkillItemWidget")
             .Completed += (AssetOperationHandle handle) =>
             {
-                for (int i = 0; i < 10; i++)
+                for (int i = 0; i < skillInfoList.Count; i++)
                 {
                     GameObject go = handle.InstantiateSync();
                     if (go == null)
@@ -27,14 +50,10 @@ public class SkillInfoWindow : WindowBase
 
                     if (widget != null)
                     {
-                        widget.RefreshUI();
+                        widget.RefreshUI(skillInfoList[i]);
                     }
                 }
             };
-    }
-
-    public override void RefreshUI(object obj)
-    {
-        // todo: 这里需要根据obj来刷新UI
+        }
     }
 }

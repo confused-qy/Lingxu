@@ -20,6 +20,10 @@ class GateApp
         server.RegistCommand(NetDefine.CMD_StartGameCode, loginCtrl);
         client.RegistCommand(NetDefine.CMD_StartGameCode, loginCtrl);
 
+        Gate_RoleCtrl roleCtrl = new Gate_RoleCtrl();
+        server.RegistCommand(NetDefine.CMD_EnterWorldCode, roleCtrl);
+        client.RegistCommand(NetDefine.CMD_RoleSkillInfoCode, roleCtrl);
+
         while (true)
         {
             Thread.Sleep(1); // 防止 CPU 占用过高

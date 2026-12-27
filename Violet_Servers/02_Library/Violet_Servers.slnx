@@ -6,6 +6,8 @@
     <Project Path="../01_Servers/04_GateServer/GateServer.csproj" />
   </Folder>
   <Folder Name="/02_Library/">
+    <Project Path="LubanManager/LubanLib/LubanLib.csproj" />
+    <Project Path="LubanManager/Code/Code.csproj" />
     <Project Path="02_Library/Network/Network.csproj" />
   </Folder>
 </Solution>

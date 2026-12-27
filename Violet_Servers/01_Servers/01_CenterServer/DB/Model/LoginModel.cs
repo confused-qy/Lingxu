@@ -1,6 +1,7 @@
 using SqlSugar;
 using Protocol;
 using System;
+using cfg;
 
 // 处理登录请求的模型
 public class LoginModel
@@ -213,20 +214,67 @@ public class LoginModel
                 UpdateTime = DateTime.Now,
             };
             
-            if (_db.Insertable(newRole).ExecuteCommand() > 0)
+            var result = _db.Ado.UseTran(() =>
             {
-                ret.RoleId = newRole.Id;
+                int id = _db.Insertable(newRole).ExecuteReturnIdentity();
+                if (id <= 0)
+                {
+                    throw new InvalidOperationException("创建角色失败：未返回角色ID");
+                }
+                // 创建技能信息
+                CreateRoleSkillInfo(id, req.JobId);
+
+                ret.RoleId = id;
                 ret.Nickname = newRole.Nickname;
                 ret.JobId = newRole.JobID;
                 ret.Level = newRole.Level;
-            }
-            else
+            });
+            if (!result.IsSuccess)
             {
-                ret.CmdCode = CmdCode.ServerError; // 插入失败
+                Console.Error.WriteLine($"创建角色失败：{result.ErrorException}");
+                ret = new CreateRoleRet { CmdCode = CmdCode.ServerError };
             }
             
         }
         return ret;
+    }
+
+    private void CreateRoleSkillInfo(int roleId, int jobId = 0)
+    {
+        // 删除技能表数据
+        List<RoleSkillTable> roleSkillTables = _db.Queryable<RoleSkillTable>().Where(r => r.RoleId == roleId).ToList();
+
+        if (roleSkillTables != null && roleSkillTables.Count > 0)
+        {
+            _db.Deleteable(roleSkillTables).ExecuteCommand();
+            roleSkillTables.Clear();
+        }
+        else
+        {
+            roleSkillTables = new List<RoleSkillTable>();
+        }
+
+        Dictionary<int, SkillInfo> skillInfoDic = LubanMgr.Instance.GetSkillInfosByJob(jobId);
+        foreach (var item in skillInfoDic)
+        {
+            RoleSkillTable roleSkillTable = new RoleSkillTable()
+            {
+                RoleId = roleId,
+                SkillId = item.Value.Id,
+                Level = 0, // 默认技能等级为0
+                BindKey = "",
+                CreateTime = DateTime.Now,
+                UpdateTime = DateTime.Now
+            };
+            if (roleSkillTable.SkillId == 10010)
+            {
+                roleSkillTable.Level = 1; // 默认技能等级为1
+                roleSkillTable.BindKey = "Q"; // 默认绑定键位为1
+            }
+
+            roleSkillTables.Add(roleSkillTable);
+        }
+        _db.Insertable(roleSkillTables).ExecuteCommand();
     }
 
     internal StartGameRet StartGame(StartGameReq startGameReq)

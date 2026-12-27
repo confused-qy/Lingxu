@@ -12,6 +12,7 @@ public class MainRoleCtrl : RoleCtrlBase
 
     protected override void OnAwake()
     {
+        Global.Instance.MRCtrl = this; // 将主角控制器保存到全局实例中
         CameraMgr.Instance.InitCamera(this);
         _inputCtrl = GetComponent<PlayerInputCtrl>();
         _ghostEffect = GetComponent<GhostEffect>();
@@ -36,13 +37,17 @@ public class MainRoleCtrl : RoleCtrlBase
 
     private void OnJumping()
     {
-        if (_roleState == RoleState.Idle || _roleState == RoleState.Run || _roleState == RoleState.FastRun)
+        if ((_roleState == RoleState.Idle || _roleState == RoleState.Run || _roleState == RoleState.FastRun)
+            && CheckSphereGround())
         {
             // 起跳动作
             Observable.Timer(TimeSpan.FromMilliseconds(260)).Subscribe(_ =>
             {
-                _verticalHeight += 8f; // 增加垂直高度，模拟跳跃
-            });
+                if (_roleState == RoleState.Jump && CheckSphereGround())
+                {
+                    _verticalSpeed = 9f;
+                }
+            }).AddTo(this);
 
             ChangeState(RoleState.Jump);
         }

@@ -21,6 +21,10 @@ public class NetDefine
     public const ushort CMD_CreateRoleCode = 11050; // 创建角色码
 
     public const ushort CMD_StartGameCode = 11060; // 进入游戏码
+
+    public const ushort CMD_EnterWorldCode = 11070; // 进入世界码
+
+    public const ushort CMD_RoleSkillInfoCode = 11080; // 角色技能信息码
 }
 
 public enum ConnState

@@ -14,6 +14,7 @@ public class MiniMapWindow : WindowBase
     private void Start()
     {
         _mapHelper = MiniMapHelper.Instance;
+        _mainRole = Global.Instance.MRCtrl; // 获取主角控制器
     }
 
     private void Update()
@@ -26,6 +27,10 @@ public class MiniMapWindow : WindowBase
             Vector3 pos = _mapHelper.transform.localPosition;
             _imgMiniMap.rectTransform.anchoredPosition = new Vector2(-pos.x * _mapSize, -pos.z * _mapSize);
             _imgArrow.transform.eulerAngles = new Vector3(0, 0, 360 - _mainRole.transform.eulerAngles.y + 90);
+        }
+        else
+        {
+            _mainRole = Global.Instance.MRCtrl; // 尝试重新获取主角控制器
         }
     }
 

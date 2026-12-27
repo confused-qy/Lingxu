@@ -12,6 +12,18 @@
 *.user
 *.userprefs
 
+# Local environment overrides (keep shareable templates)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Runtime logs and crash dumps
+*.log
+*.dmp
+*.stackdump
+
 # protoc tools and intermediate generated files
 /protoc-28.3/bin/
 /protoc-28.3/include/
@@ -19,3 +31,11 @@
 
 # Local learning notes
 /Violet_Servers/docs/服务器架构与通信流程入门.md
+
+# Excel temporary lock files for Luban configuration tables
+/luban/MiniTemplate/Data/~$*
+/luban/MiniTemplate/Data/.~lock.*#
+
+# Luban local execution logs
+/luban/**/*.log
+/luban/**/logs/

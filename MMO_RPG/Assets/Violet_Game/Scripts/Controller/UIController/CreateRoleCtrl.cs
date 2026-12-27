@@ -69,6 +69,13 @@ public class CreateRoleCtrl : CtrlBase
             TipsMgr.Instance.ShowSystemTips("创建角色成功！");
             ShowWindow(WindowType.SelectRoleWindow, ret);
         }
+        else
+        {
+            Debug.LogWarning($"创建角色失败：{ret?.CmdCode}");
+            TipsMgr.Instance.ShowSystemTips(ret?.CmdCode == CmdCode.NicknameExist
+                ? "角色昵称已存在，请更换昵称或重新登录选择已有角色"
+                : "创建角色失败，请检查服务器日志后重试");
+        }
     }
     private void OnCreateRoleBtnClicked(string nickname)
     {

@@ -8,6 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="../../02_Library/LubanManager/Code/Code.csproj" />
     <PackageReference Include="Google.Protobuf" Version="3.28.3" />
     <ProjectReference Include="../../02_Library/02_Library/Network/Network.csproj" />
   </ItemGroup>

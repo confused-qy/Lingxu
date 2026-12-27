@@ -6,6 +6,28 @@
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
 
+# Profiler captures and local test reports
+/MemoryCaptures/
+/MemoryCaptures.meta
+/Recordings/
+/Recordings.meta
+/TestResults/
+/TestResults.xml
+/TestResults.xml.meta
+
+# IDE caches and Unity diagnostic files
+/.vs/
+/.gradle/
+/sysinfo.txt
+/mono_crash.*
+/crash.dmp
+
+# Unity-generated IDE projects
+*.sln.DotSettings.user
+*.suo
+*.tmp
+*.unityproj
+
 .vscode/
 .idea/
 .DS_Store

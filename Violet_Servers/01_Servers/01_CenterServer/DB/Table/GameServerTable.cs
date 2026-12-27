@@ -10,7 +10,7 @@ internal class GameServerTable
     public byte State { get; set; } = 1;
 
     [SugarColumn(Length = 30)]
-    public string ServerName { get; set; }
+    public required string ServerName { get; set; }
 
     // 运行状态：1. 爆满 2. 拥挤 3. 正常
     public byte RunState { get; set; }
@@ -20,7 +20,7 @@ internal class GameServerTable
 
     // IP地址或主机名
     [SugarColumn(Length = 30)]
-    public string IPHost { get; set; }
+    public required string IPHost { get; set; }
 
     // 端口号
     public int Port { get; set; }

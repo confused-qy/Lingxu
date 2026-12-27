@@ -15,7 +15,8 @@ public class JumpState : RoleFSMStateBase
 
         _obs = Observable.EveryUpdate().Subscribe(_ =>
         {
-            if (_animator.GetCurrentAnimatorStateInfo(0).IsTag("Jump_Loop") && _roleCtrl.CheckSphereGround())
+            if (_animator.GetCurrentAnimatorStateInfo(0).IsTag("Jump_Loop")
+                && _roleCtrl.IsFalling && _roleCtrl.CheckSphereGround())
             {
                 _animator.SetInteger(_roleCtrl._actionId, 23);
                 _obs.Dispose(); // 取消订阅，避免重复触发

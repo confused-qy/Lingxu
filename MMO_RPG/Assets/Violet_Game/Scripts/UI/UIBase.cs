@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 /**
 * UIBase.cs
 * UI基类
@@ -85,10 +86,15 @@ public class UIBase : MonoBehaviour
     {
         gameObject.SetActive(isShow);
     }
-    
+
     public WindowBase GetWindow(WindowType windowType)
     {
         return windowDic[windowType];
+    }
+    
+    public virtual void RefreshWindow(WindowType windowType, object obj)
+    {
+        windowDic[windowType].RefreshUI(obj);
     }
 
     public void ShowWindow(WindowType windowType, object obj = null)

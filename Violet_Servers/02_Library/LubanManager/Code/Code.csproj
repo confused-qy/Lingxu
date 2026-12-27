@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../LubanMgr.cs" Link="LubanMgr.cs" />
+    <ProjectReference Include="../LubanLib/LubanLib.csproj" />
+    <ProjectReference Include="../../02_Library/Network/Network.csproj" />
+    <Content Include="../Tb/**/*.bytes" Link="Tb/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

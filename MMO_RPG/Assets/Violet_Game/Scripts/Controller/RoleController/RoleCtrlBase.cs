@@ -14,6 +14,7 @@ public class RoleCtrlBase : MonoBehaviour
     protected RoleFSM _fsm;
     public RoleCtrlBase _targetRole;
     public RoleType _roleType; // 角色类型枚举，表示角色的类型
+    protected RoleBaseInfo _roleBaseInfo;
     protected HighlightManager highlightManager;
     public Transform _lookAt;
 
@@ -29,6 +30,12 @@ public class RoleCtrlBase : MonoBehaviour
     private void Start()
     {
         OnStart();
+    }
+
+    internal void InitCtrl(RoleType roleType, RoleBaseInfo baseInfo)
+    {
+        _roleType = roleType;
+        _roleBaseInfo = baseInfo;
     }
 
     private void OnAnimatorMove()
@@ -92,30 +99,21 @@ public class RoleCtrlBase : MonoBehaviour
 
     // 角色的垂直速度，用于处理跳跃和下落
     protected float _verticalSpeed;
-    // 角色的垂直高度，用于判断是否在地面
-    protected float _verticalHeight;
+    public bool IsFalling => _verticalSpeed <= 0f;
+    private const float Gravity = -20f;
     private void IsGround()
     {
-        if (_verticalHeight > transform.position.y && CheckSphereGround())
+        // 上升时不能因为脚底检测球仍接触地面而取消跳跃。
+        if (_verticalSpeed <= 0f && CheckSphereGround())
         {
-            _verticalSpeed = 20f; // 角色上升速度
-        }
-        else if (_verticalHeight < transform.position.y && _verticalHeight != -1000f)
-        {
-            _verticalHeight = -1000f;
-            _verticalSpeed = -20f; // 角色下降速度
+            _verticalSpeed = -2f;
         }
 
-        // 过渡值
-        _verticalSpeed -= Mathf.Abs(_verticalSpeed * Time.deltaTime) * 1.5f;
-
-        _characterController.Move(Vector3.up * Time.deltaTime * _verticalSpeed);
-
-        // 检测是否在地面
-        if (CheckSphereGround())
+        _verticalSpeed += Gravity * Time.deltaTime;
+        CollisionFlags flags = _characterController.Move(Vector3.up * Time.deltaTime * _verticalSpeed);
+        if ((flags & CollisionFlags.Above) != 0 && _verticalSpeed > 0f)
         {
-             _verticalSpeed = -100f;
-            _verticalHeight = transform.position.y;
+            _verticalSpeed = 0f;
         }
     }
 
@@ -139,10 +137,5 @@ public class RoleCtrlBase : MonoBehaviour
     protected virtual void OnUpdate()
     {
 
-    }
-
-    internal void InitCtrl(RoleType mainRole, RoleBaseInfo baseInfo)
-    {
-        // todo
     }
 }

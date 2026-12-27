@@ -1,5 +1,7 @@
 using System;
 using UnityEngine;
+using Protocol;
+using Google.Protobuf.Collections;
 
 /**
 * 控制器基类
@@ -27,6 +29,11 @@ public class CtrlBase : IDisposable
             _view.Show(true);
         }
         _view.ShowWindow(windowType, obj);
+    }
+
+    public virtual void RefreshWindow(WindowType windowType, object obj = null)
+    {
+        _view.RefreshWindow(windowType, obj);
     }
 
     public virtual void ShowMainWindow(WindowType windowType, object obj = null)

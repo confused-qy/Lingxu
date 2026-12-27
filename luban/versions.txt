@@ -1,0 +1,4 @@
+Source: https://github.com/focus-creative-games/luban_examples
+Commit: c52e273f1f50a263e9257dddb35c8e222d9777b8
+Luban: 5.1.0+df34215d2e22035073d1af83d44e3ac0744dc3b3
+MiniTemplate and Csharp_DotNet_bin/LubanLib are from the same commit.

@@ -9,6 +9,8 @@ public class Global : MonoBehaviour
     public ResourcePackage YooPackage => _package;
     public MainRoleInfo MRInfo { get; set; } // 保存主角信息
 
+    public RoleCtrlBase MRCtrl { get; set; } // 保存主角控制器
+
     public LoginRet LoginInfo { get; set; } // 保存登录信息
     private void Awake()
     {
@@ -17,6 +19,7 @@ public class Global : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         _package = YooAssets.GetPackage("DefaultPackage");
         NetSocketMgr.Instance.Init();
+        LubanMgr.Instance.Init();
     }
 
     private void OnApplicationQuit()
